@@ -6,10 +6,10 @@ import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        TelaPrincipal pnlMain = new TelaPrincipal();
+        TelaPrincipal telaPrincipal = new TelaPrincipal();
 
         JFrame frame = new JFrame("ToDo");
-        frame.setContentPane(pnlMain.getPnlMain());
+        frame.setContentPane(telaPrincipal.getPnlMain());
         frame.pack();
         frame.setVisible(true);
 

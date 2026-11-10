@@ -2,35 +2,38 @@ package br.upe.ui;
 
 import br.upe.controller.TarefaControlador;
 import br.upe.model.Tarefa;
-import br.upe.model.TarefaTableModel;
 
 import javax.swing.*;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class TelaPrincipal {
     private JPanel pnlMain;
-    private JTextField txtDescricaoTarefa;
+    private JTextField txtNomeTarefa;
     private JButton btnAdicionarTarefa;
     private JPanel pnlAdicionar;
     private JTable tblTarefas;
     private JCheckBox chkExibirFinalizadas;
+    private JFormattedTextField txtTempoTarefa;
+    private JTextField txtDescricaoTarefa;
+    private JTextField textField1;
 
     private List<Tarefa> tarefas;
 
     private TarefaControlador controlador;
 
+
+
     public TelaPrincipal() {
         super();
+
         tarefas = new ArrayList<>();
         btnAdicionarTarefa.addActionListener(e -> {
-            adicionarTarefa(txtDescricaoTarefa.getText());
-            txtDescricaoTarefa.setText("");
+            adicionarTarefa(txtNomeTarefa.getText());
+            txtNomeTarefa.setText("");
         });
         chkExibirFinalizadas.addActionListener(e -> {
             boolean selecionado = ((JCheckBox) e.getSource()).isSelected();
@@ -45,11 +48,22 @@ public class TelaPrincipal {
         tblTarefas.repaint();
     }
 
+    private void adicionarTarefa(String texto, LocalDate validade) {
+        Tarefa tarefa = new Tarefa(texto, tarefas.size(), validade);
+        controlador.adicionarTarefaAtiva(tarefa);
+        tblTarefas.revalidate();
+        tblTarefas.repaint();
+    }
+
     public JPanel getPnlMain() {
         return this.pnlMain;
     }
 
     private void createUIComponents() {
+        SimpleDateFormat formatar = new SimpleDateFormat("dd/MM/yy HH:mm");
+        txtTempoTarefa = new JFormattedTextField(formatar);
+        txtTempoTarefa.setValue(new Date());
+        txtTempoTarefa.putClientProperty("JTextField.placeholderText", "dd/mm/aa hh:mm");
         controlador = new TarefaControlador();
         tblTarefas = new JTable(controlador.getTarefaTableModel());
         tblTarefas.getColumnModel().getColumn(0).setMaxWidth(20);

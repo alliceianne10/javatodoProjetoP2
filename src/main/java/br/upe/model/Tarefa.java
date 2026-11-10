@@ -17,6 +17,13 @@ public class Tarefa {
         this.ordem = ordem;
     }
 
+    public Tarefa(String texto, int ordem, LocalDate dataVencimento) {
+        this.dataCriacao = LocalDate.now();
+        this.dataVencimento = dataVencimento;
+        this.descricao = texto;
+        this.ordem = ordem;
+    }
+
     public String getDescricao() {
         return descricao;
     }

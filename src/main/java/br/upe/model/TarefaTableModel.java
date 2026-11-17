@@ -48,6 +48,7 @@ public class TarefaTableModel extends AbstractTableModel {
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
         return columnIndex == 0;
+        //única célula editável
     }
 
     @Override

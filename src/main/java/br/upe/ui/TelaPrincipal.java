@@ -69,4 +69,8 @@ public class TelaPrincipal {
         tblTarefas.getColumnModel().getColumn(0).setMaxWidth(20);
     }
 
+    public TarefaControlador getControlador() {
+        return this.controlador;
+    }
+
 }

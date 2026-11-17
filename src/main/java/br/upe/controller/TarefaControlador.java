@@ -1,5 +1,6 @@
 package br.upe.controller;
 
+import br.upe.armazenar.GerenciadorTarefasJSON;
 import br.upe.model.Tarefa;
 import br.upe.model.TarefaTableModel;
 
@@ -11,10 +12,17 @@ public class TarefaControlador {
 
     // Atributos
     private TarefaTableModel tarefaTableModel;
+    // Armazenar dados
+    private GerenciadorTarefasJSON gerenciadorTarefasJSON;
 
     //Construtor
     public TarefaControlador() {
         tarefaTableModel = new TarefaTableModel();
+        gerenciadorTarefasJSON = new GerenciadorTarefasJSON();
+
+        GerenciadorTarefasJSON.DadosTarefas dados = gerenciadorTarefasJSON.carregar();
+        this.tarefaTableModel.setTarefasAtivas(dados.getAtivas());
+        this.tarefaTableModel.setTarefasFinalizadas(dados.getFinalizadas());
     }
 
     //Metodos de negocio
@@ -24,6 +32,12 @@ public class TarefaControlador {
 
     public void exibirFinalizadas(boolean exibir) {
         tarefaTableModel.setExibirFinalizadas(exibir);
+    }
+
+    public void salvar() {
+        gerenciadorTarefasJSON.salvar(
+                tarefaTableModel.getTarefasAtivas(),
+                tarefaTableModel.getTarefasFinalizadas());
     }
 
 

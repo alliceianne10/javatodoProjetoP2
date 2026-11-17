@@ -24,6 +24,10 @@ public class Tarefa {
         this.ordem = ordem;
     }
 
+    public Tarefa(){
+
+    }
+
     public String getDescricao() {
         return descricao;
     }

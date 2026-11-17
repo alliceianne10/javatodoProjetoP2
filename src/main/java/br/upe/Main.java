@@ -32,8 +32,5 @@ public class    Main {
         });
         frame.pack();
         frame.setVisible(true);
-
-        //essa linha de baixo encerrava o programa sem salvar os dados por isso deve ser retirada!!!
-        //frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
     }
 }

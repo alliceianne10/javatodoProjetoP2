@@ -5,6 +5,8 @@ import br.upe.model.Tarefa;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.awt.event.KeyEvent;
 import java.time.LocalDate;
 import java.text.SimpleDateFormat;
@@ -14,14 +16,14 @@ import java.util.List;
 
 public class TelaPrincipal {
     private JPanel pnlMain;
-    private JTextField txtNomeTarefa;
+    private JTextField txtTituloTarefa;
     private JButton btnAdicionarTarefa;
     private JPanel pnlAdicionar;
     private JTable tblTarefas;
     private JCheckBox chkExibirFinalizadas;
     private JFormattedTextField txtTempoTarefa;
     private JTextField txtDescricaoTarefa;
-    private JTextField textField1;
+    private JTextField txtTags;
     private JButton btnHelp;
     private List<Tarefa> tarefas;
     private TarefaControlador controlador;
@@ -29,11 +31,12 @@ public class TelaPrincipal {
     public TelaPrincipal() {
         super();
 
+        camposFantasmas();
+
         tarefas = new ArrayList<>();
 
         btnAdicionarTarefa.addActionListener(e -> {
-            adicionarTarefa(txtNomeTarefa.getText());
-            txtNomeTarefa.setText("");
+            adicionarTarefaCampos();
         });
 
         btnHelp.addActionListener(e -> {
@@ -47,7 +50,7 @@ public class TelaPrincipal {
             frame.setVisible(true);
         });
 
-        txtNomeTarefa.addActionListener(e -> {
+        txtTituloTarefa.addActionListener(e -> {
             btnAdicionarTarefa.doClick();
         });
 
@@ -57,6 +60,93 @@ public class TelaPrincipal {
         });
     }
 
+    private void camposFantasmas(){
+        txtTituloTarefa.putClientProperty("JTextField.placeholderText", "Título");
+        txtDescricaoTarefa.putClientProperty("JTextField.placeholderText", "Criar uma tarefa...");
+        txtTags.putClientProperty("JTextField.placeholderText", "Tags");
+
+        definirCamposVisiveis(false);
+
+        txtDescricaoTarefa.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e){
+                definirCamposVisiveis(true);
+            }
+        });
+
+        FocusAdapter recolher = new FocusAdapter() {
+            @Override
+            public void focusLost(FocusEvent e ){
+                SwingUtilities.invokeLater(() -> recolherSeVazio());
+            }
+        };
+
+        txtTituloTarefa.addFocusListener(recolher);
+        txtDescricaoTarefa.addFocusListener(recolher);
+        txtTags.addFocusListener(recolher);
+    }
+
+    private void definirCamposVisiveis(boolean visivel){
+        txtTituloTarefa.setVisible(visivel);
+        txtTags.setVisible(visivel);
+        pnlAdicionar.revalidate();
+        pnlAdicionar.repaint();
+        pnlMain.revalidate();
+    }
+
+    private void recolherSeVazio(){
+        Component teclado = KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
+
+        if (teclado == null || SwingUtilities.isDescendingFrom(teclado, pnlAdicionar)){
+            return;
+        }
+
+        if (camposVazios()){
+            definirCamposVisiveis(false);
+        }
+
+    }
+
+    private boolean camposVazios(){
+        return txtTituloTarefa.getText().isBlank()
+        && txtDescricaoTarefa.getText().isBlank()
+        && txtTags.getText().isBlank();
+    }
+
+    private List<String> extrairTags(String texto){
+        List<String> tags = new ArrayList<>();
+
+        for (String string: texto.split("[,\\s]+")){
+            string = string.replace("#", "").trim().toLowerCase();
+
+            if (!string.isEmpty() && !tags.contains(string)){
+                tags.add(string);
+            }
+        }
+
+        return tags;
+    }
+
+    private void adicionarTarefaCampos(){
+        String titulo = txtTituloTarefa.getText().trim();
+        String descricao = txtDescricaoTarefa.getText().trim();
+
+        if (titulo.isEmpty() && descricao.isEmpty()){
+            return;
+        }
+
+        Tarefa tarefa = new Tarefa(titulo, descricao, controlador.proximaOrdem());
+        tarefa.setTags(extrairTags(txtTags.getText()));
+        controlador.adicionarTarefaAtiva(tarefa);
+
+        txtTituloTarefa.setText("");
+        txtDescricaoTarefa.setText("");
+        txtTags.setText("");
+        definirCamposVisiveis(false);
+
+        tblTarefas.revalidate();
+        tblTarefas.repaint();
+    }
     private void adicionarTarefa(String texto) {
             Tarefa tarefa = new Tarefa(texto, tarefas.size());
         controlador.adicionarTarefaAtiva(tarefa);
@@ -98,6 +188,7 @@ public class TelaPrincipal {
 
         tblTarefas = new JTable(controlador.getTarefaTableModel());
         tblTarefas.getColumnModel().getColumn(0).setMaxWidth(20);
+        tblTarefas.setRowHeight(56);
     }
 
     public TarefaControlador getControlador() {

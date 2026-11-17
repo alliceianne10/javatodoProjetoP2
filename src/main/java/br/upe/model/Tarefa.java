@@ -1,6 +1,8 @@
 package br.upe.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Tarefa {
 
@@ -8,8 +10,10 @@ public class Tarefa {
     private LocalDate dataCriacao;
     private LocalDate dataFinalizacao;
     private LocalDate dataVencimento;
-    private Boolean finalizada;
+    private Boolean finalizada = false;
     private int ordem;
+    private String titulo;
+    private List<String> tags = new ArrayList<>();
 
     public Tarefa(String texto, int ordem) {
         this.dataCriacao = LocalDate.now();
@@ -24,8 +28,21 @@ public class Tarefa {
         this.ordem = ordem;
     }
 
+    public Tarefa(String titulo, String descricao, int ordem){
+        this.dataCriacao = LocalDate.now();
+        this.titulo = titulo;
+        this.descricao = descricao;
+        this.ordem = ordem;
+    }
+
     public Tarefa(){
 
+    }
+
+    public void adicionarTag(String tag){
+        if (tag != null && !tag.isBlank() && !tags.contains(tag)){
+            tags.add(tag);
+        }
     }
 
     public String getDescricao() {
@@ -74,5 +91,21 @@ public class Tarefa {
 
     public void setOrdem(int ordem) {
         this.ordem = ordem;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public List<String> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<String> tags) {
+        this.tags = tags;
     }
 }

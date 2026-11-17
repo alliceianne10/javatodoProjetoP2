@@ -32,9 +32,43 @@ public class TarefaTableModel extends AbstractTableModel {
         Tarefa tarefa = tarefasAtivas.get(rowIndex);
         switch (columnIndex) {
             case 0 : return tarefa.isFinalizada();
-            case 1 : return tarefa.getDescricao();
+            case 1 : return montarTexto(tarefa);
         }
         return null;
+    }
+
+    private String montarTexto(Tarefa tarefa){
+        String texto = "<html>";
+        boolean temLinha = false;
+
+        if (tarefa.getTitulo() != null && !tarefa.getTitulo().isBlank()){
+            texto += "<span style='font-size:14pt'><b>" + tarefa.getTitulo() + "</b></span>";
+            temLinha = true;
+        }
+
+        if (tarefa.getDescricao() != null && !tarefa.getDescricao().isBlank()){
+            if (temLinha){
+                texto += "<br>";
+            }
+
+            texto += tarefa.getDescricao();
+            temLinha = true;
+        }
+
+        if (!tarefa.getTags().isEmpty()){
+            if (temLinha){
+                texto += "<br>";
+            }
+
+            texto += "<font color = 'gray' size = '-1'>";
+            for(String tag : tarefa.getTags()){
+                texto += "#" + tag + " ";
+            }
+
+            texto += "</font>";
+        }
+
+        return texto + "</html>";
     }
 
     public Class getColumnClass(int c) {

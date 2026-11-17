@@ -34,6 +34,16 @@ public class TarefaControlador {
         tarefaTableModel.setExibirFinalizadas(exibir);
     }
 
+    public int proximaOrdem(){
+        int totalTarefas = tarefaTableModel.getTarefasAtivas().size();
+
+        if (!tarefaTableModel.isExibirFinalizadas()){
+            totalTarefas += getTarefaTableModel().getTarefasFinalizadas().size();
+        }
+
+        return totalTarefas;
+    }
+
     public void salvar() {
         gerenciadorTarefasJSON.salvar(
                 tarefaTableModel.getTarefasAtivas(),

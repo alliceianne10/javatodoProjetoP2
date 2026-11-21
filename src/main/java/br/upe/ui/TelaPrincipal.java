@@ -18,6 +18,7 @@ public class TelaPrincipal {
     private JPanel pnlMain;
     private JTextField txtTituloTarefa;
     private JButton btnAdicionarTarefa;
+    private JButton btnExcluirTarefa;
     private JPanel pnlAdicionar;
     private JTable tblTarefas;
     private JCheckBox chkExibirFinalizadas;
@@ -57,6 +58,30 @@ public class TelaPrincipal {
         chkExibirFinalizadas.addActionListener(e -> {
             boolean selecionado = ((JCheckBox) e.getSource()).isSelected();
             controlador.exibirFinalizadas(selecionado);
+        });
+
+        btnExcluirTarefa.addActionListener(e -> {
+            int linhaSelecionada = tblTarefas.getSelectedRow();
+
+            if (linhaSelecionada != -1) {
+                int confirmacao = JOptionPane.showConfirmDialog(
+                        pnlMain,
+                        "Deseja realmente excluir a tarefa selecionada?",
+                        "Confirmar exclusão",
+                        JOptionPane.YES_NO_OPTION
+                );
+
+                if (confirmacao == JOptionPane.YES_OPTION) {
+                    controlador.removerTarefa(linhaSelecionada);
+                }
+            } else {
+                JOptionPane.showMessageDialog(
+                        pnlMain,
+                        "Selecione uma tarefa para excluir",
+                        "Nenhuma tarefa selecionada",
+                        JOptionPane.WARNING_MESSAGE
+                );
+            }
         });
     }
 

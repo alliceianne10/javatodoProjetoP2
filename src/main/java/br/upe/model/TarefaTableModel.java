@@ -120,7 +120,10 @@ public class TarefaTableModel extends AbstractTableModel {
     }
 
     public void setTarefasFinalizadas(List<Tarefa> tarefasFinalizadas) {
-        this.tarefasFinalizadas = tarefasFinalizadas;
+        if (tarefasFinalizadas != null) {
+            this.tarefasFinalizadas = tarefasFinalizadas;
+            this.fireTableDataChanged();
+        }
     }
 
     public List<Tarefa> getTarefasAtivas() {
@@ -128,11 +131,25 @@ public class TarefaTableModel extends AbstractTableModel {
     }
 
     public void setTarefasAtivas(List<Tarefa> tarefasAtivas) {
-        this.tarefasAtivas = tarefasAtivas;
+        if (tarefasAtivas != null) {
+            this.tarefasAtivas = tarefasAtivas;
+            this.fireTableDataChanged();
+        }
     }
 
     public boolean isExibirFinalizadas() {
         return exibirFinalizadas;
+    }
+
+    public Tarefa removerTarefa(int rowIndex) {
+        if (rowIndex >= 0 && rowIndex < tarefasAtivas.size()) {
+            Tarefa removida = tarefasAtivas.remove(rowIndex);
+            tarefasFinalizadas.remove(removida);
+            //remove as atividades finalizadas
+//            this.fireTableDataChanged();
+            return removida;
+        }
+        return null;
     }
 
 }

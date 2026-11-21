@@ -21,13 +21,18 @@ public class TarefaControlador {
         gerenciadorTarefasJSON = new GerenciadorTarefasJSON();
 
         GerenciadorTarefasJSON.DadosTarefas dados = gerenciadorTarefasJSON.carregar();
-        this.tarefaTableModel.setTarefasAtivas(dados.getAtivas());
-        this.tarefaTableModel.setTarefasFinalizadas(dados.getFinalizadas());
+        if (dados != null) {
+            this.tarefaTableModel.setTarefasAtivas(dados.getAtivas());
+            this.tarefaTableModel.setTarefasFinalizadas(dados.getFinalizadas());
+        }
     }
+
 
     //Metodos de negocio
     public void adicionarTarefaAtiva(Tarefa tarefa) {
         this.tarefaTableModel.getTarefasAtivas().add(tarefa);
+        this.tarefaTableModel.fireTableDataChanged();
+        this.salvar();
     }
 
     public void exibirFinalizadas(boolean exibir) {
@@ -48,6 +53,14 @@ public class TarefaControlador {
         gerenciadorTarefasJSON.salvar(
                 tarefaTableModel.getTarefasAtivas(),
                 tarefaTableModel.getTarefasFinalizadas());
+    }
+
+    public void removerTarefa(int index) {
+        Tarefa removida = this.tarefaTableModel.removerTarefa(index);
+        if (removida != null) {
+            this.salvar();
+            //grava a exclusao no arquivo tarefas.json
+        }
     }
 
 

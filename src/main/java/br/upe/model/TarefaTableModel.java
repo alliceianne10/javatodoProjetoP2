@@ -146,7 +146,7 @@ public class TarefaTableModel extends AbstractTableModel {
             Tarefa removida = tarefasAtivas.remove(rowIndex);
             tarefasFinalizadas.remove(removida);
             //remove as atividades finalizadas
-//            this.fireTableDataChanged();
+            this.fireTableDataChanged();
             return removida;
         }
         return null;

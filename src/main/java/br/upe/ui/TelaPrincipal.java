@@ -73,6 +73,11 @@ public class TelaPrincipal {
 
                 if (confirmacao == JOptionPane.YES_OPTION) {
                     controlador.removerTarefa(linhaSelecionada);
+
+                    //Limpa a seleçao e força a tabela a se redesenhar na hora
+                    tblTarefas.clearSelection();
+                    tblTarefas.revalidate();
+                    tblTarefas.repaint();
                 }
             } else {
                 JOptionPane.showMessageDialog(

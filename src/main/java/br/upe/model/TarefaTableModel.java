@@ -1,6 +1,9 @@
 package br.upe.model;
 
 import javax.swing.table.AbstractTableModel;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -66,6 +69,30 @@ public class TarefaTableModel extends AbstractTableModel {
             }
 
             texto += "</font>";
+            temLinha = true;
+        }
+
+
+        if (tarefa.getDataVencimento() != null){
+            LocalDate dataVencimento = tarefa.getDataVencimento();
+            if (temLinha){
+                texto += "<br>";
+            }
+
+            DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yy");
+            String dataVencimentoFormatada = dataVencimento.format(formatador);
+            LocalDate dataAgora = LocalDate.now();
+
+            if (tarefa.isFinalizada()) {
+                String dataFinalizaçaoFormatada = tarefa.getDataFinalizacao().format(formatador);
+                texto += "<font color = 'blue' size = '3'> Tarefa completada em " + dataFinalizaçaoFormatada + "</font>";
+            }else if (dataAgora.isAfter(dataVencimento)){
+                texto += "<font color = 'red' size = '3'> Tarefa atrasada: " + dataVencimentoFormatada + "</font>";
+            }else if (dataAgora.isEqual(dataVencimento) ) {
+                texto += "<font color = 'blue' size = '3'> Para Hoje: " + dataVencimentoFormatada + "</font>"; //ajeitar
+            }else {
+                texto += "<font color = 'blue' size = '3'> Data: " + dataVencimentoFormatada + "</font>";
+            }
         }
 
         return texto + "</html>";

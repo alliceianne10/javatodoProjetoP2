@@ -8,7 +8,7 @@ import javax.swing.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
-public class    Main {
+public class Main {
     public static void main(String[] args) {
         try {
             FlatIntelliJLaf.setup();
@@ -19,7 +19,8 @@ public class    Main {
 
         JFrame frame = new JFrame("ToDo");
         frame.setContentPane(telaPrincipal.getPnlMain());
-        frame.requestFocus();
+        frame.setFocusable(true);
+        frame.requestFocusInWindow();
 
         frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 

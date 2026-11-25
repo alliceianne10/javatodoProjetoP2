@@ -10,9 +10,11 @@ import java.awt.event.FocusEvent;
 import java.awt.event.KeyEvent;
 import java.time.LocalDate;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.List;
-
 
 public class TelaPrincipal {
     private JPanel pnlMain;
@@ -25,7 +27,7 @@ public class TelaPrincipal {
     private JFormattedTextField txtTempoTarefa;
     private JTextField txtDescricaoTarefa;
     private JTextField txtTags;
-    private JButton btnHelp;
+    private JLabel textoPrazo;
     private List<Tarefa> tarefas;
     private TarefaControlador controlador;
 
@@ -38,17 +40,6 @@ public class TelaPrincipal {
 
         btnAdicionarTarefa.addActionListener(e -> {
             adicionarTarefaCampos();
-        });
-
-        btnHelp.addActionListener(e -> {
-            JFrame frame = new JFrame("Ajuda");
-            TelaAjuda telaAjuda = new TelaAjuda();
-            frame.setContentPane(telaAjuda.getPnlMain());
-
-            frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            frame.pack();
-            frame.setLocationRelativeTo(pnlMain);
-            frame.setVisible(true);
         });
 
         txtTituloTarefa.addActionListener(e -> {
@@ -91,13 +82,13 @@ public class TelaPrincipal {
     }
 
     private void camposFantasmas(){
-        txtTituloTarefa.putClientProperty("JTextField.placeholderText", "Título");
-        txtDescricaoTarefa.putClientProperty("JTextField.placeholderText", "Criar uma tarefa...");
+        txtTituloTarefa.putClientProperty("JTextField.placeholderText", "Criar uma tarefa...");
+        txtDescricaoTarefa.putClientProperty("JTextField.placeholderText", "Descrição");
         txtTags.putClientProperty("JTextField.placeholderText", "Tags");
 
         definirCamposVisiveis(false);
 
-        txtDescricaoTarefa.addFocusListener(new FocusAdapter() {
+        txtTituloTarefa.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e){
                 definirCamposVisiveis(true);
@@ -117,11 +108,19 @@ public class TelaPrincipal {
     }
 
     private void definirCamposVisiveis(boolean visivel){
-        txtTituloTarefa.setVisible(visivel);
+        txtDescricaoTarefa.setVisible(visivel);
         txtTags.setVisible(visivel);
+        txtTempoTarefa.setVisible(visivel);
+        textoPrazo.setVisible(visivel);
+        btnAdicionarTarefa.setVisible(visivel);
         pnlAdicionar.revalidate();
         pnlAdicionar.repaint();
         pnlMain.revalidate();
+        txtTituloTarefa.putClientProperty("JTextField.placeholderText", "Título");
+        if (visivel == false) {
+            txtTituloTarefa.putClientProperty("JTextField.placeholderText", "Criar uma tarefa...");
+        }
+
     }
 
     private void recolherSeVazio(){
@@ -141,6 +140,7 @@ public class TelaPrincipal {
         return txtTituloTarefa.getText().isBlank()
         && txtDescricaoTarefa.getText().isBlank()
         && txtTags.getText().isBlank();
+        //&& txtTempoTarefa.getText().isBlank();
     }
 
     private List<String> extrairTags(String texto){
@@ -160,38 +160,53 @@ public class TelaPrincipal {
     private void adicionarTarefaCampos(){
         String titulo = txtTituloTarefa.getText().trim();
         String descricao = txtDescricaoTarefa.getText().trim();
+        LocalDate vencimento = null;
+        String textoVencimento = txtTempoTarefa.getText();
+
+        if (!textoVencimento.isBlank()) {
+            try {
+                DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yy");
+                vencimento = LocalDate.parse(txtTempoTarefa.getText(), formatador);
+            } catch (DateTimeParseException e) {
+                JOptionPane.showMessageDialog(null, "O formato do prazo está errado. Escreva no formato \"dd/mm/aa\" ou aperte tab para automaticamente preencher.");
+            }
+        }
+
+
 
         if (titulo.isEmpty() && descricao.isEmpty()){
             return;
         }
 
-        Tarefa tarefa = new Tarefa(titulo, descricao, controlador.proximaOrdem());
+        Tarefa tarefa = new Tarefa(titulo, descricao, controlador.proximaOrdem(), vencimento);
         tarefa.setTags(extrairTags(txtTags.getText()));
         controlador.adicionarTarefaAtiva(tarefa);
 
         txtTituloTarefa.setText("");
         txtDescricaoTarefa.setText("");
         txtTags.setText("");
+        txtTempoTarefa.setText("");
         definirCamposVisiveis(false);
 
         tblTarefas.revalidate();
         tblTarefas.repaint();
     }
-    private void adicionarTarefa(String texto) {
+
+    /*private void adicionarTarefa(String texto) {
             Tarefa tarefa = new Tarefa(texto, tarefas.size());
         controlador.adicionarTarefaAtiva(tarefa);
         tblTarefas.revalidate();
         tblTarefas.repaint();
-    }
+    }*/
 
-    private void adicionarTarefa(String texto, LocalDate validade) {
+    /*private void adicionarTarefa(String texto, LocalDate validade) {
         Tarefa tarefa = new Tarefa(texto, tarefas.size(), validade);
         controlador.adicionarTarefaAtiva(tarefa);
         tblTarefas.revalidate();
         tblTarefas.repaint();
-    }
+    }*/
 
-    private void adicionarTeclasNavageção(){
+    /*private void adicionarTeclasNavageção(){
         Set<AWTKeyStroke> teclasAvançar = new HashSet<>(
             pnlMain.getFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS)
         );
@@ -202,17 +217,17 @@ public class TelaPrincipal {
         teclasAvançar.add(KeyStroke.getKeyStroke(KeyEvent.VK_DOWN, 0));
         teclasVoltar.add(KeyStroke.getKeyStroke(KeyEvent.VK_UP, 0));
 
-    }
+    }*/
 
     public JPanel getPnlMain() {
         return this.pnlMain;
     }
 
     private void createUIComponents() {
-        SimpleDateFormat formatar = new SimpleDateFormat("dd/MM/yy HH:mm");
-        txtTempoTarefa = new JFormattedTextField(formatar);
+        SimpleDateFormat formatarData = new SimpleDateFormat("dd/MM/yy");
+        txtTempoTarefa = new JFormattedTextField(formatarData);
         txtTempoTarefa.setValue(new Date());
-        txtTempoTarefa.putClientProperty("JTextField.placeholderText", "dd/mm/aa hh:MM");
+        txtTempoTarefa.putClientProperty("JTextField.placeholderText", "dd/mm/aa");
 
         controlador = new TarefaControlador();
 

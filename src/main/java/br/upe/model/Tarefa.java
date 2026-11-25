@@ -1,6 +1,7 @@
 package br.upe.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,28 +17,12 @@ public class Tarefa {
     private String titulo;
     private List<String> tags = new ArrayList<>();
 
-    public Tarefa(String texto, int ordem) {
-        this.dataCriacao = LocalDate.now();
-        this.descricao = texto;
-        this.ordem = ordem;
-    }
-
-    public Tarefa(String texto, int ordem, LocalDate dataVencimento) {
+    public Tarefa(String titulo, String descricao, int ordem, LocalDate dataVencimento){
         this.dataCriacao = LocalDate.now();
         this.dataVencimento = dataVencimento;
-        this.descricao = texto;
-        this.ordem = ordem;
-    }
-
-    public Tarefa(String titulo, String descricao, int ordem){
-        this.dataCriacao = LocalDate.now();
         this.titulo = titulo;
         this.descricao = descricao;
         this.ordem = ordem;
-    }
-
-    public Tarefa(){
-
     }
 
     public void adicionarTag(String tag){
@@ -74,6 +59,10 @@ public class Tarefa {
         return dataVencimento;
     }
 
+    public String getDataVencimentoNome() {
+        return dataVencimento.toString().replaceFirst("T", " ");
+    }
+
     public void setDataVencimento(LocalDate dataVencimento) {
         this.dataVencimento = dataVencimento;
     }
@@ -84,6 +73,7 @@ public class Tarefa {
 
     public void setFinalizada(boolean finalizada) {
         this.finalizada = finalizada;
+        this.setDataFinalizacao(LocalDate.now());
     }
 
     public int getOrdem() {

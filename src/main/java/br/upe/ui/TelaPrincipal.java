@@ -52,9 +52,9 @@ public class TelaPrincipal {
         });
 
         btnExcluirTarefa.addActionListener(e -> {
-            int linhaSelecionada = tblTarefas.getSelectedRow();
+            int[ ] linhasSelecionada = tblTarefas.getSelectedRows();
 
-            if (linhaSelecionada != -1) {
+            if (linhasSelecionada.length == 1) {
                 int confirmacao = JOptionPane.showConfirmDialog(
                         pnlMain,
                         "Deseja realmente excluir a tarefa selecionada?",
@@ -63,9 +63,26 @@ public class TelaPrincipal {
                 );
 
                 if (confirmacao == JOptionPane.YES_OPTION) {
-                    controlador.removerTarefa(linhaSelecionada);
+                    controlador.removerTarefa(linhasSelecionada[0]);
 
                     //Limpa a seleçao e força a tabela a se redesenhar na hora
+                    tblTarefas.clearSelection();
+                    tblTarefas.revalidate();
+                    tblTarefas.repaint();
+                }
+            } else if (linhasSelecionada.length > 1) {
+                int confirmacao = JOptionPane.showConfirmDialog(
+                        pnlMain,
+                        "Deseja realmente excluir as tarefas selecionada?",
+                        "Confirmar exclusão",
+                        JOptionPane.YES_NO_OPTION
+                );
+
+                if (confirmacao == JOptionPane.YES_OPTION) {
+                    for(int tarefa : linhasSelecionada) {
+                        controlador.removerTarefa(linhasSelecionada[tarefa]);
+                    }
+
                     tblTarefas.clearSelection();
                     tblTarefas.revalidate();
                     tblTarefas.repaint();
@@ -117,7 +134,7 @@ public class TelaPrincipal {
         pnlAdicionar.repaint();
         pnlMain.revalidate();
         txtTituloTarefa.putClientProperty("JTextField.placeholderText", "Título");
-        if (visivel == false) {
+        if (!visivel) {
             txtTituloTarefa.putClientProperty("JTextField.placeholderText", "Criar uma tarefa...");
         }
 

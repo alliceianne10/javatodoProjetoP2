@@ -44,9 +44,10 @@ public class TelaPrincipal {
             KeyboardFocusManager.getCurrentKeyboardFocusManager().clearFocusOwner();
         });
 
-        txtTituloTarefa.addActionListener(e -> {
-            btnAdicionarTarefa.doClick();
-        });
+        // Os campos nesse loop reagirao ao enter e adicionarao a tarefa
+        for (JTextField campo : List.of(txtDescricaoTarefa, txtTags, txtTempoTarefa, txtTituloTarefa)) {
+            campo.addActionListener(e -> btnAdicionarTarefa.doClick());
+        }
 
         chkExibirFinalizadas.addActionListener(e -> {
             boolean selecionado = ((JCheckBox) e.getSource()).isSelected();

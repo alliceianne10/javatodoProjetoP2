@@ -83,7 +83,7 @@ public class TelaPrincipal {
 
                 if (confirmacao == JOptionPane.YES_OPTION) {
                     for(int i = linhasSelecionada.length - 1; i >= 0; i--) {
-                        controlador.removerTarefa(linhasSelecionada[linhasSelecionada[i]]);
+                        controlador.removerTarefa(linhasSelecionada[i]);
                     }
 
                     tblTarefas.clearSelection();

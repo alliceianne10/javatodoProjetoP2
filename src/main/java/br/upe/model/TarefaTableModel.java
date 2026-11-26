@@ -76,7 +76,7 @@ public class TarefaTableModel extends AbstractTableModel {
         if (tarefa.getDataVencimento() != null){
             LocalDate dataVencimento = tarefa.getDataVencimento();
             if (temLinha){
-                texto += "<br>";
+                texto += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
             }
 
             DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yy");

@@ -90,7 +90,10 @@ public class TarefaTableModel extends AbstractTableModel {
                 texto += "<font color = 'red' size = '3'> Tarefa atrasada: " + dataVencimentoFormatada + "</font>";
             }else if (dataAgora.isEqual(dataVencimento) ) {
                 texto += "<font color = 'blue' size = '3'> Para Hoje: " + dataVencimentoFormatada + "</font>"; //ajeitar
-            }else {
+            }else if (dataAgora.isEqual(dataVencimento.minusDays(1))){
+                texto += "<font color = 'blue' size = '3'> Para Amanhã: " + dataVencimentoFormatada + "</font>";
+            }
+            else {
                 texto += "<font color = 'blue' size = '3'> Data: " + dataVencimentoFormatada + "</font>";
             }
         }

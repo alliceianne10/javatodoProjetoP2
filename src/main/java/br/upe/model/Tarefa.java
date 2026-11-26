@@ -1,5 +1,7 @@
 package br.upe.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -16,6 +18,17 @@ public class Tarefa {
     private int ordem;
     private String titulo;
     private List<String> tags = new ArrayList<>();
+
+    public Tarefa() {
+
+    }
+
+    public Tarefa(String titulo, String descricao, int ordem) {
+        this.dataCriacao = LocalDate.now();
+        this.titulo = titulo;
+        this.descricao = descricao;
+        this.ordem = ordem;
+    }
 
     public Tarefa(String titulo, String descricao, int ordem, LocalDate dataVencimento){
         this.dataCriacao = LocalDate.now();
@@ -59,7 +72,11 @@ public class Tarefa {
         return dataVencimento;
     }
 
+    @JsonIgnore
     public String getDataVencimentoNome() {
+        if (dataVencimento == null){
+            return "";
+        }
         return dataVencimento.toString().replaceFirst("T", " ");
     }
 

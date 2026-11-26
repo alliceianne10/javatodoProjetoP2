@@ -55,7 +55,7 @@ public class TelaPrincipal {
         });
 
         btnExcluirTarefa.addActionListener(e -> {
-            int[ ] linhasSelecionada = tblTarefas.getSelectedRows();
+            int[] linhasSelecionada = tblTarefas.getSelectedRows();
 
             if (linhasSelecionada.length == 1) {
                 int confirmacao = JOptionPane.showConfirmDialog(
@@ -82,8 +82,8 @@ public class TelaPrincipal {
                 );
 
                 if (confirmacao == JOptionPane.YES_OPTION) {
-                    for(int tarefa : linhasSelecionada) {
-                        controlador.removerTarefa(linhasSelecionada[tarefa]);
+                    for(int i = linhasSelecionada.length - 1; i >= 0; i--) {
+                        controlador.removerTarefa(linhasSelecionada[linhasSelecionada[i]]);
                     }
 
                     tblTarefas.clearSelection();

@@ -63,6 +63,10 @@ public class TarefaControlador {
         }
     }
 
+    public void filtrarPorTag(String tag){
+        tarefaTableModel.setFiltroTags(tag);
+    }
+
 
     //Getter e Setters
 

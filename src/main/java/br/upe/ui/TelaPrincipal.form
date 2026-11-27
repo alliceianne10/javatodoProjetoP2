@@ -162,6 +162,23 @@
           <surrendersFocusOnKeystroke value="true"/>
         </properties>
       </component>
+      <grid id="a405" binding="pnlFiltro" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="0">
+        <constraints border-constraint="South"/>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <component id="af749" class="javax.swing.JLabel">
+            <constraints/>
+            <properties>
+              <text value="Filtrar por tag:"/>
+            </properties>
+          </component>
+          <component id="daebc" class="javax.swing.JComboBox" binding="cmbFiltroTags">
+            <constraints/>
+            <properties/>
+          </component>
+        </children>
+      </grid>
     </children>
   </grid>
 </form>

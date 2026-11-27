@@ -5,13 +5,10 @@ import br.upe.model.Tarefa;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
-import java.awt.event.KeyEvent;
 import java.time.LocalDate;
 import java.text.SimpleDateFormat;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.*;
@@ -29,8 +26,14 @@ public class TelaPrincipal {
     private JTextField txtDescricaoTarefa;
     private JTextField txtTags;
     private JLabel textoPrazo;
+    private JPanel pnlFiltro;
     private List<Tarefa> tarefas;
     private TarefaControlador controlador;
+    private static final String TODAS = "Todas as tags";
+    private JPanel pnlFiltros;
+    private JComboBox<String> cmbFiltroTags;
+    private boolean atualizandoFiltro = false;
+
 
     public TelaPrincipal() {
         super();
@@ -99,6 +102,8 @@ public class TelaPrincipal {
                 );
             }
         });
+
+        configurarFiltroTags();
     }
 
     private void camposFantasmas(){
@@ -175,6 +180,52 @@ public class TelaPrincipal {
         }
 
         return tags;
+    }
+
+
+    private void configurarFiltroTags(){
+        cmbFiltroTags.addActionListener(e -> {
+            if (atualizandoFiltro){
+                return;
+            }
+
+            String selecionada = (String) cmbFiltroTags.getSelectedItem();
+            controlador.filtrarPorTag(obterTagParaFiltro(selecionada));
+            tblTarefas.clearSelection();
+        });
+
+        controlador.getTarefaTableModel().addTableModelListener(e -> atualizandoOpcoesFiltros());
+        atualizandoOpcoesFiltros();
+    }
+
+    private String obterTagParaFiltro(String tag) {
+        if (tag == null || TODAS.equals(tag)) {
+            return null;
+        }
+        return tag;
+    }
+
+    private void atualizandoOpcoesFiltros(){
+        Object atual = cmbFiltroTags.getSelectedItem();
+        atualizandoFiltro = true;
+
+        cmbFiltroTags.removeAllItems();
+        cmbFiltroTags.addItem(TODAS);
+
+        for (String tags : controlador.getTarefaTableModel().getTagsExistentes()) {
+            cmbFiltroTags.addItem(tags);
+        }
+
+        if (atual != null) {
+            cmbFiltroTags.setSelectedItem(atual);
+        }
+
+        boolean manteve = atual != null && atual.equals(cmbFiltroTags.getSelectedItem());
+        atualizandoFiltro = false;
+
+        if (atual != null && !manteve) {
+            controlador.filtrarPorTag(null);
+        }
     }
 
     private void adicionarTarefaCampos(){

@@ -4,25 +4,26 @@ import javax.swing.table.AbstractTableModel;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Vector;
+import java.util.*;
 
 public class TarefaTableModel extends AbstractTableModel {
     private List<Tarefa> tarefasFinalizadas;
     private List<Tarefa> tarefasAtivas;
+
+    private String filtroTags;
+    private List<Tarefa> tarefasVisiveis;
 
     private boolean exibirFinalizadas;
 
     public TarefaTableModel() {
         tarefasAtivas = new ArrayList<>();
         tarefasFinalizadas = new ArrayList<>();
+        tarefasVisiveis = new ArrayList<>();
     }
 
     @Override
     public int getRowCount() {
-        return tarefasAtivas.size();
+        return tarefasVisiveis.size();
     }
 
     @Override
@@ -32,7 +33,7 @@ public class TarefaTableModel extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        Tarefa tarefa = tarefasAtivas.get(rowIndex);
+        Tarefa tarefa = tarefasVisiveis.get(rowIndex);
         switch (columnIndex) {
             case 0 : return tarefa.isFinalizada();
             case 1 : return montarTexto(tarefa);
@@ -117,7 +118,7 @@ public class TarefaTableModel extends AbstractTableModel {
 
     @Override
     public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
-        Tarefa tarefa = tarefasAtivas.get(rowIndex);
+        Tarefa tarefa = tarefasVisiveis.get(rowIndex);
         tarefa.setFinalizada((Boolean) aValue);
         if (this.exibirFinalizadas) {
             if ((Boolean) aValue) {
@@ -173,7 +174,8 @@ public class TarefaTableModel extends AbstractTableModel {
 
     public Tarefa removerTarefa(int rowIndex) {
         if (rowIndex >= 0 && rowIndex < tarefasAtivas.size()) {
-            Tarefa removida = tarefasAtivas.remove(rowIndex);
+            Tarefa removida = tarefasVisiveis.get(rowIndex);
+            tarefasAtivas.remove(removida);
             tarefasFinalizadas.remove(removida);
             //remove as atividades finalizadas
             this.fireTableDataChanged();
@@ -182,4 +184,38 @@ public class TarefaTableModel extends AbstractTableModel {
         return null;
     }
 
+    private void atualizarVisiveis(){
+        tarefasVisiveis = new ArrayList<>();
+
+        for (Tarefa tarefa : tarefasAtivas){
+            if (filtroTags == null || tarefa.getTags().contains(filtroTags)){
+                tarefasVisiveis.add(tarefa);
+            }
+        }
+    }
+
+    @Override
+    public void fireTableDataChanged(){
+        atualizarVisiveis();
+        super.fireTableDataChanged();
+    }
+
+    public void setFiltroTags(String tag){
+        this.filtroTags = tag;
+        fireTableDataChanged();
+    }
+
+    public Set<String> getTagsExistentes(){
+        Set<String> tags = new TreeSet<>();
+
+        for (Tarefa tarefa : tarefasAtivas){
+            tags.addAll(tarefa.getTags());
+        }
+
+        for (Tarefa tarefa : tarefasFinalizadas){
+            tags.addAll(tarefa.getTags());
+        }
+
+        return tags;
+    }
 }

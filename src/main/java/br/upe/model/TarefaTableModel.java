@@ -173,7 +173,7 @@ public class TarefaTableModel extends AbstractTableModel {
     }
 
     public Tarefa removerTarefa(int rowIndex) {
-        if (rowIndex >= 0 && rowIndex < tarefasAtivas.size()) {
+        if (rowIndex >= 0 && rowIndex < tarefasVisiveis.size()) {
             Tarefa removida = tarefasVisiveis.get(rowIndex);
             tarefasAtivas.remove(removida);
             tarefasFinalizadas.remove(removida);

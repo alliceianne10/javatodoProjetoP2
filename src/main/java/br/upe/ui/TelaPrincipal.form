@@ -156,12 +156,6 @@
           </component>
         </children>
       </grid>
-      <component id="a4d44" class="javax.swing.JTable" binding="tblTarefas" custom-create="true">
-        <constraints border-constraint="Center"/>
-        <properties>
-          <surrendersFocusOnKeystroke value="true"/>
-        </properties>
-      </component>
       <grid id="a405" binding="pnlFiltro" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="0">
         <constraints border-constraint="South"/>
         <properties/>
@@ -179,6 +173,19 @@
           </component>
         </children>
       </grid>
+      <scrollpane id="1b3e0">
+        <constraints border-constraint="Center"/>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <component id="a4d44" class="javax.swing.JTable" binding="tblTarefas" custom-create="true">
+            <constraints/>
+            <properties>
+              <surrendersFocusOnKeystroke value="true"/>
+            </properties>
+          </component>
+        </children>
+      </scrollpane>
     </children>
   </grid>
 </form>

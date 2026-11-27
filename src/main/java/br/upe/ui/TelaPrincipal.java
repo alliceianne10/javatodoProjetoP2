@@ -303,6 +303,7 @@ public class TelaPrincipal {
         controlador = new TarefaControlador();
 
         tblTarefas = new JTable(controlador.getTarefaTableModel());
+        tblTarefas.setTableHeader(null);
         tblTarefas.getColumnModel().getColumn(0).setMaxWidth(20);
         tblTarefas.setRowHeight(56);
     }

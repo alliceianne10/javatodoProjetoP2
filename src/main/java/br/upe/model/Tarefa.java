@@ -38,11 +38,6 @@ public class Tarefa {
         this.ordem = ordem;
     }
 
-    public void adicionarTag(String tag){
-        if (tag != null && !tag.isBlank() && !tags.contains(tag)){
-            tags.add(tag);
-        }
-    }
 
     public String getDescricao() {
         return descricao;

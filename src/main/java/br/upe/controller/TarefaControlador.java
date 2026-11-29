@@ -5,6 +5,7 @@ import br.upe.model.Tarefa;
 import br.upe.model.TarefaTableModel;
 
 import javax.swing.event.TableModelListener;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,6 +62,11 @@ public class TarefaControlador {
             this.salvar();
             //grava a exclusao no arquivo tarefas.json
         }
+    }
+
+    public void editarTarefa(int index, String titulo, String descricao, List<String> tags, LocalDate vencimento) {
+        this.tarefaTableModel.editarTarefa(index, titulo, descricao, tags, vencimento);
+        this.salvar();
     }
 
     public void filtrarPorTag(String tag){

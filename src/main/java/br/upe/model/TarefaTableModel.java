@@ -184,6 +184,18 @@ public class TarefaTableModel extends AbstractTableModel {
         return null;
     }
 
+    public void editarTarefa(int index, String novoTitulo, String novaDescricao, List<String> novasTags, LocalDate novoVencimento) {
+        if (index>= 0 && index < tarefasVisiveis.size()) {
+            Tarefa tarefa = tarefasVisiveis.get(index);
+            tarefa.setTitulo(novoTitulo);
+            tarefa.setDescricao(novaDescricao);
+            tarefa.setTags(novasTags);
+            tarefa.setDataVencimento(novoVencimento);
+
+            this.fireTableDataChanged();
+        }
+    }
+
     private void atualizarVisiveis(){
         tarefasVisiveis = new ArrayList<>();
 

@@ -33,6 +33,7 @@ public class TelaPrincipal {
     private JPanel pnlFiltros;
     private JComboBox<String> cmbFiltroTags;
     private boolean atualizandoFiltro = false;
+    private int linhaEmEdicao = -1;
 
 
     public TelaPrincipal() {
@@ -103,6 +104,18 @@ public class TelaPrincipal {
             }
         });
 
+        tblTarefas.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                int linha = tblTarefas.getSelectedRow();
+                int coluna = tblTarefas.getSelectedColumn();
+
+                if (linha != -1 && coluna == 1) {
+                    carregarTarefaParaEdicao(linha);
+                }
+            }
+        });
+
         configurarFiltroTags();
     }
 
@@ -144,6 +157,8 @@ public class TelaPrincipal {
         txtTituloTarefa.putClientProperty("JTextField.placeholderText", "Título");
         if (!visivel) {
             txtTituloTarefa.putClientProperty("JTextField.placeholderText", "Criar uma tarefa...");
+            this.linhaEmEdicao = -1;
+            btnAdicionarTarefa.setText("Adicionar");
         }
 
     }
@@ -163,8 +178,8 @@ public class TelaPrincipal {
 
     private boolean camposVazios(){
         return txtTituloTarefa.getText().isBlank()
-        && txtDescricaoTarefa.getText().isBlank()
-        && txtTags.getText().isBlank();
+            && txtDescricaoTarefa.getText().isBlank()
+            && txtTags.getText().isBlank();
         //&& txtTempoTarefa.getText().isBlank();
     }
 
@@ -181,6 +196,34 @@ public class TelaPrincipal {
 
         return tags;
     }
+
+    private void carregarTarefaParaEdicao(int linha) {
+        Tarefa tarefa = controlador.getTarefaTableModel().getTarefasAtivas().get(linha);
+
+        txtTituloTarefa.setText(tarefa.getTitulo() != null ? tarefa.getTitulo() : "");
+        txtDescricaoTarefa.setText(tarefa.getDescricao() != null ? tarefa.getDescricao() : "");
+        txtTags.setText(tarefa.getTags() != null ? String.join(" ", tarefa.getTags()) : "");
+
+        if (tarefa.getDataVencimento() != null) {
+            DateTimeFormatter formator = DateTimeFormatter.ofPattern("dd/MM/yy");
+            txtTempoTarefa.setText(tarefa.getDataVencimento().format(formator));
+        } else {
+            txtTempoTarefa.setText("");
+        }
+
+        this.linhaEmEdicao = linha;
+        btnAdicionarTarefa.setText("Salvar");
+        definirCamposVisiveis(true);
+    }
+
+//    private void adicionarTarefaCampo(){
+//        String titulo = txtTituloTarefa.getText().trim();
+//        String descricao = txtDescricaoTarefa.getText().trim();
+//        LocalDate vencimento = null;
+//        String textoVencimento = txtTempoTarefa.getText();
+//
+//        if ()
+//    }
 
 
     private void configurarFiltroTags(){
@@ -243,15 +286,21 @@ public class TelaPrincipal {
             }
         }
 
-
-
         if (titulo.isEmpty() && descricao.isEmpty()){
             return;
         }
 
-        Tarefa tarefa = new Tarefa(titulo, descricao, controlador.proximaOrdem(), vencimento);
-        tarefa.setTags(extrairTags(txtTags.getText()));
-        controlador.adicionarTarefaAtiva(tarefa);
+        List<String> tags = extrairTags(txtTags.getText());
+
+        if (linhaEmEdicao == -1) {
+            Tarefa tarefa = new Tarefa(titulo, descricao, controlador.proximaOrdem(), vencimento);
+            tarefa.setTags(extrairTags(txtTags.getText()));
+            controlador.adicionarTarefaAtiva(tarefa);
+        } else {
+            controlador.editarTarefa(linhaEmEdicao, titulo, descricao, tags, vencimento);
+            linhaEmEdicao = -1;
+            btnAdicionarTarefa.setText("Adicionar");
+        }
 
         txtTituloTarefa.setText("");
         txtDescricaoTarefa.setText("");

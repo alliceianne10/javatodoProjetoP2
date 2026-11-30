@@ -4,9 +4,13 @@ import br.upe.controller.TarefaControlador;
 import br.upe.model.Tarefa;
 
 import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.time.LocalDate;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
@@ -33,6 +37,7 @@ public class TelaPrincipal {
     private JComboBox<String> cmbFiltroTags;
     private boolean atualizandoFiltro = false;
     private int linhaEmEdicao = -1;
+    DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yy");
 
 
     public TelaPrincipal() {
@@ -116,6 +121,28 @@ public class TelaPrincipal {
                         "Nenhuma tarefa selecionada",
                         JOptionPane.WARNING_MESSAGE
                 );
+            }
+        });
+
+        txtTempoTarefa.addKeyListener(new KeyListener() {
+            @Override
+            public void keyTyped(KeyEvent keyEvent) {
+
+            }
+
+            @Override
+            public void keyPressed(KeyEvent keyEvent) {
+
+                if (keyEvent.getKeyCode() == KeyEvent.VK_TAB) {
+                    if (txtTituloTarefa.getText().isBlank()) {
+                        txtTempoTarefa.setText(LocalDate.now().format(formatador));
+                    }
+                    txtTempoTarefa.transferFocus();
+                }
+            }
+            @Override
+            public void keyReleased(KeyEvent keyEvent) {
+
             }
         });
 
@@ -300,7 +327,6 @@ public class TelaPrincipal {
 
         if (!textoVencimento.isBlank()) {
             try {
-                DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yy");
                 vencimento = LocalDate.parse(txtTempoTarefa.getText(), formatador);
             } catch (DateTimeParseException e) {
                 JOptionPane.showMessageDialog(null, "O formato do prazo está errado. Escreva no formato \"dd/mm/aa\" ou aperte tab para automaticamente preencher.");

@@ -191,6 +191,7 @@ public class TelaPrincipal {
         txtTituloTarefa.addFocusListener(recolher);
         txtDescricaoTarefa.addFocusListener(recolher);
         txtTags.addFocusListener(recolher);
+        txtTempoTarefa.addFocusListener(recolher);
     }
 
     private void definirCamposVisiveis(boolean visivel){
@@ -227,8 +228,8 @@ public class TelaPrincipal {
     private boolean camposVazios(){
         return txtTituloTarefa.getText().isBlank()
             && txtDescricaoTarefa.getText().isBlank()
-            && txtTags.getText().isBlank();
-        //&& txtTempoTarefa.getText().isBlank();
+            && txtTags.getText().isBlank()
+        && txtTempoTarefa.getText().isBlank();
     }
 
     private List<String> extrairTags(String texto){
@@ -273,14 +274,6 @@ public class TelaPrincipal {
         definirCamposVisiveis(true);
     }
 
-//    private void adicionarTarefaCampo(){
-//        String titulo = txtTituloTarefa.getText().trim();
-//        String descricao = txtDescricaoTarefa.getText().trim();
-//        LocalDate vencimento = null;
-//        String textoVencimento = txtTempoTarefa.getText();
-//
-//        if ()
-//    }
 
 
     private void configurarFiltroTags(){
@@ -374,33 +367,6 @@ public class TelaPrincipal {
         tblTarefas.revalidate();
         tblTarefas.repaint();
     }
-
-    /*private void adicionarTarefa(String texto) {
-            Tarefa tarefa = new Tarefa(texto, tarefas.size());
-        controlador.adicionarTarefaAtiva(tarefa);
-        tblTarefas.revalidate();
-        tblTarefas.repaint();
-    }*/
-
-    /*private void adicionarTarefa(String texto, LocalDate validade) {
-        Tarefa tarefa = new Tarefa(texto, tarefas.size(), validade);
-        controlador.adicionarTarefaAtiva(tarefa);
-        tblTarefas.revalidate();
-        tblTarefas.repaint();
-    }*/
-
-    /*private void adicionarTeclasNavageção(){
-        Set<AWTKeyStroke> teclasAvançar = new HashSet<>(
-            pnlMain.getFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS)
-        );
-        Set<AWTKeyStroke> teclasVoltar = new HashSet<>(
-                pnlMain.getFocusTraversalKeys(KeyboardFocusManager.BACKWARD_TRAVERSAL_KEYS)
-        );
-
-        teclasAvançar.add(KeyStroke.getKeyStroke(KeyEvent.VK_DOWN, 0));
-        teclasVoltar.add(KeyStroke.getKeyStroke(KeyEvent.VK_UP, 0));
-
-    }*/
 
     public JPanel getPnlMain() {
         return this.pnlMain;

@@ -71,6 +71,14 @@ public class TelaPrincipal {
                 if (confirmacao == JOptionPane.YES_OPTION) {
                     controlador.removerTarefa(linhasSelecionada[0]);
 
+                    linhaEmEdicao = -1;
+                    btnAdicionarTarefa.setText("Adicionar");
+                    txtTituloTarefa.setText("");
+                    txtDescricaoTarefa.setText("");
+                    txtTags.setText("");
+                    txtTempoTarefa.setText("");
+                    definirCamposVisiveis(false); //Recolhe os campos de tela
+
                     //Limpa a seleçao e força a tabela a se redesenhar na hora
                     tblTarefas.clearSelection();
                     tblTarefas.revalidate();
@@ -88,6 +96,14 @@ public class TelaPrincipal {
                     for(int i = linhasSelecionada.length - 1; i >= 0; i--) {
                         controlador.removerTarefa(linhasSelecionada[i]);
                     }
+
+                    linhaEmEdicao = -1;
+                    btnAdicionarTarefa.setText("Adicionar");
+                    txtTituloTarefa.setText("");
+                    txtDescricaoTarefa.setText("");
+                    txtTags.setText("");
+                    txtTempoTarefa.setText("");
+                    definirCamposVisiveis(false);
 
                     tblTarefas.clearSelection();
                     tblTarefas.revalidate();

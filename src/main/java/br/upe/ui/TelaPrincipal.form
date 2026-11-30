@@ -114,7 +114,7 @@
             <properties>
               <focusLostBehavior value="0"/>
               <text value=""/>
-              <toolTipText value="Aperte tab para a data de hoje. Use as setas para modificar."/>
+              <toolTipText value="Ctrl + 1: Hoje --- Ctrl + 2: Amanha --- Ctrl + 3: Proxima semana --- Use as setas para modificar a data."/>
             </properties>
           </component>
           <component id="72107" class="javax.swing.JButton" binding="btnExcluirTarefa">

@@ -7,10 +7,7 @@ import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import java.awt.*;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
+import java.awt.event.*;
 import java.time.LocalDate;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
@@ -124,25 +121,28 @@ public class TelaPrincipal {
             }
         });
 
-        txtTempoTarefa.addKeyListener(new KeyListener() {
+        txtTempoTarefa.getInputMap(JComponent.WHEN_FOCUSED)
+                .put(KeyStroke.getKeyStroke(KeyEvent.VK_1, InputEvent.CTRL_DOWN_MASK), "preencherHoje");
+        txtTempoTarefa.getInputMap(JComponent.WHEN_FOCUSED)
+                .put(KeyStroke.getKeyStroke(KeyEvent.VK_2, InputEvent.CTRL_DOWN_MASK), "preencherAmanha");
+        txtTempoTarefa.getInputMap(JComponent.WHEN_FOCUSED)
+                .put(KeyStroke.getKeyStroke(KeyEvent.VK_3, InputEvent.CTRL_DOWN_MASK), "preencherProximaSemana");
+        txtTempoTarefa.getActionMap().put("preencherHoje", new AbstractAction() {
             @Override
-            public void keyTyped(KeyEvent keyEvent) {
-
+            public void actionPerformed(ActionEvent actionEvent) {
+                txtTempoTarefa.setText(LocalDate.now().format(formatador));
             }
-
+        });
+        txtTempoTarefa.getActionMap().put("preencherAmanha", new AbstractAction() {
             @Override
-            public void keyPressed(KeyEvent keyEvent) {
-
-                if (keyEvent.getKeyCode() == KeyEvent.VK_TAB) {
-                    if (txtTituloTarefa.getText().isBlank()) {
-                        txtTempoTarefa.setText(LocalDate.now().format(formatador));
-                    }
-                    txtTempoTarefa.transferFocus();
-                }
+            public void actionPerformed(ActionEvent actionEvent) {
+                txtTempoTarefa.setText(LocalDate.now().plusDays(1).format(formatador));
             }
+        });
+        txtTempoTarefa.getActionMap().put("preencherProximaSemana", new AbstractAction() {
             @Override
-            public void keyReleased(KeyEvent keyEvent) {
-
+            public void actionPerformed(ActionEvent actionEvent) {
+                txtTempoTarefa.setText(LocalDate.now().plusDays(7).format(formatador));
             }
         });
 
@@ -245,6 +245,15 @@ public class TelaPrincipal {
         return tags;
     }
 
+    private boolean dataValida(String texto) {
+        try {
+            LocalDate.parse(texto.trim(), formatador);
+            return true;
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
+
     private void carregarTarefaParaEdicao(int linha) {
         Tarefa tarefa = controlador.getTarefaTableModel().getTarefasVisiveis().get(linha);
 
@@ -329,11 +338,13 @@ public class TelaPrincipal {
             try {
                 vencimento = LocalDate.parse(txtTempoTarefa.getText(), formatador);
             } catch (DateTimeParseException e) {
-                JOptionPane.showMessageDialog(null, "O formato do prazo está errado. Escreva no formato \"dd/mm/aa\" ou aperte tab para automaticamente preencher.");
+                JOptionPane.showMessageDialog(null, "O formato do prazo está errado. Escreva no formato \"dd/mm/aa\" com uma data correta ou aperte tab para automaticamente preencher.");
+                return;
             }
         }
 
         if (titulo.isEmpty() && descricao.isEmpty()){
+            JOptionPane.showMessageDialog(null, "Adicione pelo menos um nome ou uma descriçao.");
             return;
         }
 

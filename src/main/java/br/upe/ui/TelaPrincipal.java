@@ -30,7 +30,6 @@ public class TelaPrincipal {
     private List<Tarefa> tarefas;
     private TarefaControlador controlador;
     private static final String TODAS = "Todas as tags";
-    private JPanel pnlFiltros;
     private JComboBox<String> cmbFiltroTags;
     private boolean atualizandoFiltro = false;
     private int linhaEmEdicao = -1;
@@ -107,10 +106,16 @@ public class TelaPrincipal {
         tblTarefas.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
-                int linha = tblTarefas.getSelectedRow();
-                int coluna = tblTarefas.getSelectedColumn();
+                int linha = tblTarefas.rowAtPoint(e.getPoint());
+                int coluna = tblTarefas.columnAtPoint(e.getPoint());
 
-                if (linha != -1 && coluna == 1) {
+                if (linha == -1) {
+                    tblTarefas.clearSelection();
+                    tblTarefas.requestFocusInWindow();
+                    return;
+                }
+
+                if (coluna == 1) {
                     carregarTarefaParaEdicao(linha);
                 }
             }
@@ -353,6 +358,7 @@ public class TelaPrincipal {
 
         tblTarefas = new JTable(controlador.getTarefaTableModel());
         tblTarefas.setTableHeader(null);
+        tblTarefas.setFillsViewportHeight(true);
         tblTarefas.getColumnModel().getColumn(0).setMaxWidth(20);
         tblTarefas.setRowHeight(56);
     }

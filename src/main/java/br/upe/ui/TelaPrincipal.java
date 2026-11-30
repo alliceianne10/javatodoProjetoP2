@@ -341,7 +341,7 @@ public class TelaPrincipal {
             return;
         }
 
-        if (titulo.length() > 90 && descricao.length() > 90) {
+        if (titulo.length() > 90 || descricao.length() > 90) {
             JOptionPane.showMessageDialog(null, "O titulo e descriçao devem ter menos que 90 caracteres");
             return;
         }

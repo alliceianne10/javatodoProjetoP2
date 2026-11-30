@@ -230,4 +230,8 @@ public class TarefaTableModel extends AbstractTableModel {
 
         return tags;
     }
+
+     public List<Tarefa> getTarefasVisiveis() {
+        return tarefasVisiveis;
+    }
 }

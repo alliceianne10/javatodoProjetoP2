@@ -219,7 +219,7 @@ public class TelaPrincipal {
     }
 
     private void carregarTarefaParaEdicao(int linha) {
-        Tarefa tarefa = controlador.getTarefaTableModel().getTarefasAtivas().get(linha);
+        Tarefa tarefa = controlador.getTarefaTableModel().getTarefasVisiveis().get(linha);
 
         txtTituloTarefa.setText(tarefa.getTitulo() != null ? tarefa.getTitulo() : "");
         txtDescricaoTarefa.setText(tarefa.getDescricao() != null ? tarefa.getDescricao() : "");

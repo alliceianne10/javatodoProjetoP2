@@ -261,9 +261,23 @@ public class TelaPrincipal {
     private void carregarTarefaParaEdicao(int linha) {
         Tarefa tarefa = controlador.getTarefaTableModel().getTarefasVisiveis().get(linha);
 
-        txtTituloTarefa.setText(tarefa.getTitulo() != null ? tarefa.getTitulo() : "");
-        txtDescricaoTarefa.setText(tarefa.getDescricao() != null ? tarefa.getDescricao() : "");
-        txtTags.setText(tarefa.getTags() != null ? String.join(" ", tarefa.getTags()) : "");
+        if (tarefa.getTitulo() != null) {
+            txtTituloTarefa.setText(tarefa.getTitulo());
+        } else {
+            txtTituloTarefa.setText("");
+        }
+
+        if (tarefa.getDescricao() != null) {
+            txtDescricaoTarefa.setText(tarefa.getDescricao());
+        } else {
+            txtDescricaoTarefa.setText("");
+        }
+
+        if (tarefa.getTags() != null) {
+            txtTags.setText(String.join(" ", tarefa.getTags()));
+        } else {
+            txtTags.setText("");
+        }
 
         if (tarefa.getDataVencimento() != null) {
             DateTimeFormatter formator = DateTimeFormatter.ofPattern("dd/MM/yy");

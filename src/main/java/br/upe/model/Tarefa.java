@@ -22,13 +22,6 @@ public class Tarefa {
 
     }
 
-    public Tarefa(String titulo, String descricao, int ordem) {
-        this.dataCriacao = LocalDate.now();
-        this.titulo = titulo;
-        this.descricao = descricao;
-        this.ordem = ordem;
-    }
-
     public Tarefa(String titulo, String descricao, int ordem, LocalDate dataVencimento){
         this.dataCriacao = LocalDate.now();
         this.dataVencimento = dataVencimento;

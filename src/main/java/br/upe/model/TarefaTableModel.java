@@ -14,6 +14,7 @@ public class TarefaTableModel extends AbstractTableModel {
     private List<Tarefa> tarefasVisiveis;
 
     private boolean exibirFinalizadas;
+    DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yy");
 
     public TarefaTableModel() {
         tarefasAtivas = new ArrayList<>();
@@ -73,21 +74,22 @@ public class TarefaTableModel extends AbstractTableModel {
             temLinha = true;
         }
 
-
-        if (tarefa.getDataVencimento() != null){
+        if (tarefa.isFinalizada() && tarefa.getDataFinalizacao() != null) {
+            if (temLinha){
+                texto += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+            }
+            String dataFinalizaçaoFormatada = tarefa.getDataFinalizacao().format(formatador);
+            texto += "<font color = 'blue' size = '3'> Tarefa completada em " + dataFinalizaçaoFormatada + "</font>";
+        } else if (tarefa.getDataVencimento() != null){
             LocalDate dataVencimento = tarefa.getDataVencimento();
             if (temLinha){
                 texto += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
             }
 
-            DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yy");
             String dataVencimentoFormatada = dataVencimento.format(formatador);
             LocalDate dataAgora = LocalDate.now();
 
-            if (tarefa.isFinalizada()) {
-                String dataFinalizaçaoFormatada = tarefa.getDataFinalizacao().format(formatador);
-                texto += "<font color = 'blue' size = '3'> Tarefa completada em " + dataFinalizaçaoFormatada + "</font>";
-            }else if (dataAgora.isAfter(dataVencimento)){
+            if (dataAgora.isAfter(dataVencimento)){
                 texto += "<font color = 'red' size = '3'> Tarefa atrasada: " + dataVencimentoFormatada + "</font>";
             }else if (dataAgora.isEqual(dataVencimento) ) {
                 texto += "<font color = 'blue' size = '3'> Para Hoje: " + dataVencimentoFormatada + "</font>"; //ajeitar

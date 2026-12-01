@@ -100,7 +100,7 @@ public class TelaPrincipal {
             } else if (linhasSelecionada.length > 1) {
                 int confirmacao = JOptionPane.showConfirmDialog(
                         pnlMain,
-                        "Deseja realmente excluir as tarefas selecionada?",
+                        "Deseja realmente excluir permanentemente as tarefas selecionada?",
                         "Confirmar exclusão",
                         JOptionPane.YES_NO_OPTION
                 );

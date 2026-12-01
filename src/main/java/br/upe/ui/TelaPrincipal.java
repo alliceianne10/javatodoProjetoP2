@@ -257,14 +257,6 @@ public class TelaPrincipal {
         return tags;
     }
 
-    private boolean dataValida(String texto) {
-        try {
-            LocalDate.parse(texto.trim(), formatador);
-            return true;
-        } catch (DateTimeParseException e) {
-            return false;
-        }
-    }
 
     private void carregarTarefaParaEdicao(int linha) {
         Tarefa tarefa = controlador.getTarefaTableModel().getTarefasVisiveis().get(linha);

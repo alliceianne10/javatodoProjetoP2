@@ -14,7 +14,6 @@ public class Tarefa {
     private LocalDate dataFinalizacao;
     private LocalDate dataVencimento;
     private boolean finalizada = false;
-    //se colocar boolean com o b maiusculo, o Jackson pode simplesmente ignorar o status de concluído ao salvar no JSON ou criar a chave com outro nome.
     private int ordem;
     private String titulo;
     private List<String> tags = new ArrayList<>();

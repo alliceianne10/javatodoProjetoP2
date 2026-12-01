@@ -172,6 +172,12 @@
             <constraints/>
             <properties/>
           </component>
+          <component id="4c72d" class="javax.swing.JCheckBox" binding="chkModoEscuro">
+            <constraints/>
+            <properties>
+              <text value="Modo Escuro"/>
+            </properties>
+          </component>
         </children>
       </grid>
       <scrollpane id="1b3e0">

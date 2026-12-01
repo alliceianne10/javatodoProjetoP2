@@ -2,10 +2,11 @@ package br.upe.ui;
 
 import br.upe.controller.TarefaControlador;
 import br.upe.model.Tarefa;
+import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 
 import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.awt.event.*;
 import java.time.LocalDate;
@@ -32,6 +33,7 @@ public class TelaPrincipal {
     private TarefaControlador controlador;
     private static final String TODAS = "Todas as tags";
     private JComboBox<String> cmbFiltroTags;
+    private JCheckBox chkModoEscuro;
     private boolean atualizandoFiltro = false;
     private int linhaEmEdicao = -1;
     DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yy");
@@ -57,6 +59,15 @@ public class TelaPrincipal {
         chkExibirFinalizadas.addActionListener(e -> {
             boolean selecionado = ((JCheckBox) e.getSource()).isSelected();
             controlador.exibirFinalizadas(selecionado);
+        });
+
+        chkModoEscuro.addActionListener(e -> {
+            if(chkModoEscuro.isSelected()) {
+                FlatDarkLaf.setup();
+            }else {
+                FlatLightLaf.setup();
+            }
+            FlatLaf.updateUI();
         });
 
         btnExcluirTarefa.addActionListener(e -> {
